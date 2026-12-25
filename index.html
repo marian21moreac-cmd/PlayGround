@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Life Manager</title>
+<style>
+:root{--ink:#17213a;--cream:#f5efdf;--orange:#ff8057;--yellow:#ffd166;--mint:#67c6ad;--blue:#6c8cff;--pink:#eb91ad}
+*{box-sizing:border-box}body{margin:0;font-family:ui-rounded,"Arial Rounded MT Bold",Nunito,system-ui,sans-serif;color:var(--ink);background:#1f2948;overflow:hidden}
+#app{height:100dvh;display:grid;place-items:center;padding:12px}.game{position:relative;width:min(1180px,100%);height:min(760px,calc(100dvh - 24px));min-height:520px;border-radius:28px;overflow:hidden;background:var(--cream);box-shadow:0 20px 60px #0d1227}.game:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#d7cfb9 1.2px,transparent 1.2px);background-size:22px 22px;opacity:.45}
+header{position:absolute;z-index:5;left:0;right:0;top:0;height:88px;padding:18px 28px 12px;display:flex;align-items:center;gap:16px;border-bottom:3px solid var(--ink);background:rgba(245,239,223,.96)}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}.logo{width:46px;height:46px;border:3px solid var(--ink);border-radius:14px;background:var(--yellow);display:grid;place-items:center;font-size:24px;transform:rotate(-4deg)}h1{font-size:22px;margin:0;letter-spacing:-1px}.week{font-size:12px;color:#667;margin-top:2px}
+.stat{width:112px}.statTop{display:flex;justify-content:space-between;font-size:12px;font-weight:900;margin-bottom:5px}.track{height:10px;border:2px solid var(--ink);border-radius:10px;background:#fff;overflow:hidden}.fill{height:100%;width:50%;transition:.35s}.cash{font-size:18px;font-weight:1000;min-width:92px;text-align:right}.cash small{display:block;font-size:9px;color:#778}
+main{position:absolute;z-index:2;left:0;right:0;top:88px;bottom:72px;padding:22px 28px 12px;display:grid;grid-template-columns:1.25fr .75fr;gap:18px}.board{position:relative;border:3px solid var(--ink);border-radius:24px;background:#fffaf0;overflow:hidden}.boardHead{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:2px solid var(--ink)}.boardHead h2{font-size:16px;margin:0}.dayPips{display:flex;gap:5px}.pip{width:9px;height:9px;border:2px solid var(--ink);border-radius:50%;background:#fff}.pip.done{background:var(--mint)}.pip.now{background:var(--yellow);transform:scale(1.25)}
+.scene{height:calc(100% - 58px);position:relative}.map{position:absolute;inset:0}.room{position:absolute;border:3px solid var(--ink);border-radius:18px;display:flex;align-items:flex-end;padding:10px;overflow:hidden;cursor:pointer;transition:.18s;box-shadow:0 5px 0 #bdb49f}.room:hover{transform:translateY(-3px);box-shadow:0 8px 0 #bdb49f}.room:active{transform:translateY(2px);box-shadow:0 2px 0 #bdb49f}.room.locked{filter:saturate(.4);opacity:.72}.room .emoji{position:absolute;right:10px;top:8px;font-size:38px}.room b{font-size:14px}.room small{display:block;font-size:10px;margin-top:3px;color:#667}
+.work{left:4%;top:7%;width:46%;height:42%;background:#b9d1ff}.gym{left:53%;top:7%;width:43%;height:42%;background:#bde8d9}.rest{left:4%;top:53%;width:29%;height:39%;background:#ffdca8}.social{left:36%;top:53%;width:29%;height:39%;background:#f4bdd0}.study{left:68%;top:53%;width:28%;height:39%;background:#ddd0f4}
+.side{display:flex;flex-direction:column;gap:12px}.card{border:3px solid var(--ink);border-radius:20px;background:#fffaf0;padding:15px}.goalCard{min-height:132px}.goalCard h3,.log h3{margin:0 0 10px;font-size:14px}.goal{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:12px}.check{width:18px;height:18px;border:2px solid var(--ink);border-radius:5px;display:grid;place:center;font-size:12px}.check.done{background:var(--mint)}.log{flex:1;min-height:0}.logList{height:calc(100% - 30px);overflow:auto;font-size:12px}.entry{border-top:1.5px dashed #b9b09a;padding:8px 2px}.entry:first-child{border-top:0}.entry b{color:#315c9a}
+footer{position:absolute;z-index:5;left:0;right:0;bottom:0;height:72px;border-top:3px solid var(--ink);background:#fffaf0;display:flex;align-items:center;padding:10px 28px;gap:12px}.message{margin-right:auto;font-size:13px;font-weight:800}.message span{display:block;font-size:10px;font-weight:700;color:#777;margin-top:3px}button{border:3px solid var(--ink);border-radius:14px;background:var(--yellow);font-family:inherit;font-weight:1000;color:var(--ink);padding:12px 18px;cursor:pointer;box-shadow:0 4px 0 var(--ink);transition:.12s}button:hover{filter:brightness(1.03);transform:translateY(-1px)}button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}button.secondary{background:#fff}.endBtn{background:var(--orange);color:white}
+.modal{position:absolute;z-index:20;inset:0;background:rgba(23,33,58,.72);display:none;place-items:center;padding:20px}.modal.show{display:grid}.panel{width:min(520px,100%);border:4px solid var(--ink);border-radius:24px;background:var(--cream);padding:26px;text-align:center;box-shadow:9px 9px 0 var(--ink)}.panel .big{font-size:64px}.panel h2{font-size:28px;margin:8px 0}.panel p{font-size:14px;line-height:1.5}.panel button{margin:8px 4px}
+.toast{position:absolute;z-index:30;left:50%;top:104px;transform:translate(-50%,-20px);background:var(--ink);color:white;border-radius:12px;padding:10px 16px;font-size:12px;font-weight:900;opacity:0;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){.game{height:calc(100dvh - 12px);border-radius:18px}header{height:76px;padding:10px 12px;gap:7px}.logo{width:38px;height:38px;font-size:19px}.brand h1{font-size:16px}.week{font-size:9px}.stat{width:68px}.cash{min-width:64px;font-size:14px}.statTop{font-size:9px}main{top:76px;bottom:64px;padding:8px;grid-template-columns:1fr}.side{display:none}.board{border-radius:16px}.boardHead{height:48px;padding:0 12px}.scene{height:calc(100% - 48px)}.room{border-width:2px}.room .emoji{font-size:28px}.room b{font-size:11px}.room small{font-size:8px}footer{height:64px;padding:7px 10px}.message{font-size:10px}.message span{font-size:8px}button{padding:10px 11px;font-size:11px}.stat.energy,.stat.health{display:none}.panel{padding:18px}}
+@media(max-height:560px){.game{min-height:0}header{height:68px}.brand h1{font-size:15px}.logo{width:36px;height:36px}main{top:68px;bottom:58px;padding:8px}.boardHead{height:48px}.scene{height:calc(100% - 48px)}footer{height:58px}.stat{width:90px}}
+</style>
+</head><body><div id="app"><div class="game"><header>
+<div class="brand"><div class="logo">★</div><div><h1>LIFE MANAGER</h1><div class="week" id="week">WEEK 1 · MONDAY</div></div></div>
+<div class="stat health"><div class="statTop"><span>HEALTH</span><b id="healthN">75</b></div><div class="track"><div class="fill" id="health" style="background:#eb91ad"></div></div></div>
+<div class="stat energy"><div class="statTop"><span>ENERGY</span><b id="energyN">80</b></div><div class="track"><div class="fill" id="energy" style="background:#67c6ad"></div></div></div>
+<div class="cash"><b id="money">$120</b><small>YOUR BALANCE</small></div>
+</header><main>
+<section class="board"><div class="boardHead"><h2>Choose your next move</h2><div class="dayPips" id="pips"></div></div><div class="scene"><div class="map">
+<div class="room work" data-action="work"><span class="emoji">💻</span><div><b>WORK SHIFT</b><small>+$35 · -18 energy</small></div></div>
+<div class="room gym" data-action="gym"><span class="emoji">🏀</span><div><b>GYM</b><small>+$0 · +12 health</small></div></div>
+<div class="room rest" data-action="rest"><span class="emoji">🛏️</span><div><b>REST</b><small>+25 energy · -8 health</small></div></div>
+<div class="room social" data-action="social"><span class="emoji">🎧</span><div><b>HANG OUT</b><small>+$10 mood · -8 energy</small></div></div>
+<div class="room study" data-action="study"><span class="emoji">📚</span><div><b>STUDY</b><small>career +1 · -12 energy</small></div></div>
+</div></div></section>
+<aside class="side"><section class="card goalCard"><h3>THIS WEEK'S GOALS</h3><div id="goals"></div></section><section class="card log"><h3>DAYBOOK</h3><div class="logList" id="log"></div></section></aside>
+</main><footer><div class="message" id="message">Make a plan. One move per turn.<span>Balance your stats — four choices until the week ends.</span></div><button class="secondary" id="saveBtn">SAVE</button><button class="endBtn" id="endBtn">END WEEK</button></footer>
+<div class="toast" id="toast"></div><div class="modal" id="modal"><div class="panel"><div class="big" id="modalEmoji">🎉</div><h2 id="modalTitle">Week complete!</h2><p id="modalText"></p><button id="againBtn">NEXT WEEK</button></div></div>
+</div></div>
+<script>
+let state={week:1,day:0,money:120,health:75,energy:80,career:0,goals:{work:0,health:0,study:0},log:[]};
+const goalDefs=[['Work twice','work',2],['Gain health','health',12],['Study once','study',1]];
+function clamp(v){return Math.max(0,Math.min(100,v))} function render(){
+ document.getElementById('week').textContent=`WEEK ${state.week} · ${['MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY'][state.day]}`;
+ [['health','healthN'],['energy','energyN']].forEach(([k,n])=>{document.getElementById(k).style.width=state[k]+'%';document.getElementById(n).textContent=Math.round(state[k])});document.getElementById('money').textContent='$'+state.money;
+ document.getElementById('pips').innerHTML=Array.from({length:5},(_,i)=>`<i class="pip ${i<state.day?'done':i===state.day?'now':''}"></i>`).join('');
+ const goals=document.getElementById('goals');goals.innerHTML=goalDefs.map(([name,key,target])=>{let val=key==='work'?state.goals.work:key==='study'?state.goals.study:state.goals.health;return `<div class="goal"><span class="check ${val>=target?'done':''}">${val>=target?'✓':''}</span><b>${name}</b></div>`}).join('');
+ document.getElementById('log').innerHTML=state.log.slice().reverse().map(x=>`<div class="entry">${x}</div>`).join('') || '<div class="entry">A fresh week awaits.</div>';
+}
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),1400)}
+function act(action){if(state.day>=5)return;let ok=true,msg='';
+ if(action==='work'){if(state.energy<18){toast('Too tired — rest first!');return}state.money+=35;state.energy-=18;state.goals.work++;msg='Shift completed. +$35'}
+ if(action==='gym'){if(state.money<8&&state.health>20){ }state.health=clamp(state.health+12);state.energy=clamp(state.energy-8);state.goals.health+=12;msg='Workout done. +12 health'}
+ if(action==='rest'){state.energy=clamp(state.energy+25);state.health=clamp(state.health-8);msg='Good rest. +25 energy'}
+ if(action==='social'){if(state.money<10){toast('Need $10 for a hangout');return}state.money-=10;state.energy=clamp(state.energy-8);state.health=clamp(state.health+5);state.goals.health+=5;msg='Great friends. +5 health'}
+ if(action==='study'){if(state.energy<12){toast('Too tired to focus');return}state.energy-=12;state.career++;state.goals.study++;state.health=clamp(state.health-3);msg='Knowledge gained. Career +1'}
+ state.day++;state.log.push(`<b>Day ${state.day}:</b> ${msg}.`);render();toast(msg);if(state.day>=5)setTimeout(endWeek,700);}
+function endWeek(){let score=0;goalDefs.forEach(([,key,target])=>{const val=key==='work'?state.goals.work:key==='study'?state.goals.study:state.goals.health;if(val>=target)score++});
+ let bonus=score*25;state.money+=bonus;const m=document.getElementById('modal');document.getElementById('modalEmoji').textContent=score===3?'🏆':score>=1?'🌟':'😅';document.getElementById('modalTitle').textContent=score===3?'Perfect week!':score>=1?'Week complete!':'Tough week';document.getElementById('modalText').innerHTML=`You reached <b>${score}/3 goals</b>.<br>Goal bonus: <b>$${bonus}</b> · Career level: <b>${state.career}</b>`;m.classList.add('show');render();}
+document.querySelectorAll('.room').forEach(r=>r.onclick=()=>act(r.dataset.action));document.getElementById('endBtn').onclick=endWeek;
+document.getElementById('againBtn').onclick=()=>{document.getElementById('modal').classList.remove('show');state.week++;state.day=0;state.goals={work:0,health:0,study:0};state.log=[];state.health=clamp(state.health+5);state.energy=clamp(state.energy+10);render();toast('New week started')};
+document.getElementById('saveBtn').onclick=()=>{localStorage.setItem('lifeManagerSave',JSON.stringify(state));toast('Game saved')};
+try{let s=JSON.parse(localStorage.getItem('lifeManagerSave'));if(s&&typeof s.week==='number')state=s}catch(e){}
+render();
+</script></body></html>
